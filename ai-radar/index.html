@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 热点雷达 · 2026-12-10</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#17213d;--text:#e8ecf6;--muted:#9aa6c3;--accent:#7c9cff;--accent2:#38d9c0;--break:#ffb454;--line:#243055;--hl:#ffe08a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1b2a55 0%,transparent 60%),radial-gradient(900px 500px at 110% 0%,#123a3a 0%,transparent 55%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header.hero{padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(124,156,255,.16),rgba(56,217,192,.08));margin-bottom:16px}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent2);text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:28px;line-height:1.25}
+.sub{color:var(--muted);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:20px;font-weight:700}
+.obs{margin-top:12px;font-size:15px}
+.coverage summary{cursor:pointer;color:#c9d3ee;font-weight:600}.coverage div{margin-top:6px}.coverage{margin-top:10px;font-size:12.5px;color:var(--muted);background:rgba(0,0,0,.18);border-radius:10px;padding:10px 12px}
+.tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent);backdrop-filter:blur(6px)}
+.tab{flex:1;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 10px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+.tab.active{color:#0b1020;background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+.panel{display:none}
+.panel.active{display:block}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;transition:box-shadow .3s,border-color .3s}
+.card.highlight{border-color:var(--hl);box-shadow:0 0 0 3px rgba(255,224,138,.35),0 10px 30px rgba(0,0,0,.35);animation:pulse 1.2s ease-in-out 2}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,224,138,.35)}50%{box-shadow:0 0 0 8px rgba(255,224,138,.12)}}
+.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{font-weight:800;color:var(--accent2);font-size:18px}
+.author{font-weight:700;font-size:17px;color:var(--text)}
+.tier{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.t-official{color:#9fe7c8;border-color:#2f6b55;background:rgba(47,107,85,.18)}
+.t-indep{color:#ffd28a;border-color:#7a5a22;background:rgba(122,90,34,.18)}
+.t-second{color:#c3cbe0;border-color:#3a466b;background:rgba(58,70,107,.2)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px;margin:6px 0 8px}
+.tag{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:#c9d3ee}
+.tag-break{color:#1b1205;background:var(--break);border-color:var(--break);font-weight:700}
+.tag-relax{color:#d7c4ff;border-color:#5b4a8a}
+.summary,.point{margin:6px 0;font-size:15px}
+.point{color:#d3daf0}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.stats b{color:var(--text)}
+.link{display:inline-block;margin-top:10px;font-size:14px;font-weight:600}
+.ev{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
+.ev h3{margin:0 0 8px;font-size:19px;display:flex;align-items:center;gap:10px}
+.letter{display:inline-flex;width:30px;height:30px;border-radius:9px;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b1020;font-weight:800}
+.ev p{margin:8px 0;font-size:15px}
+.narr{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:12px 0}
+.narr h4{margin:0 0 4px;font-size:16px}
+.todo{padding-left:20px;margin:6px 0}
+.todo li{margin:6px 0}
+.ref{display:inline-block;font-weight:700;color:#0b1020;background:var(--hl);border-radius:6px;padding:0 6px;margin:0 1px;font-size:13.5px;cursor:pointer}
+footer{color:var(--muted);font-size:12.5px;margin-top:26px;text-align:center}
+.hist{margin-top:8px}
+@media (max-width:560px){
+  h1{font-size:23px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .wrap{padding:14px 12px 50px}
+  .card,.ev{padding:14px}
+  .tab{font-size:14px;padding:10px 6px}
+}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI Hotspot Radar · 每日一手 AI 热点</div>
+  <h1>【AI INFO 24小时热帖速报】</h1>
+  <div class="sub">统计时间：2026-12-10 08:23（UTC+8）前 24 小时 ｜ 数据源：X List 1695376776867062037</div>
+  <div class="kpis">
+    <div class="kpi"><div class="l">入选热帖</div><div class="v">21 条</div></div>
+    <div class="kpi"><div class="l">今日最高赞</div><div class="v">12,707</div></div>
+    <div class="kpi"><div class="l">今日最高浏览</div><div class="v">100.3 万</div></div>
+  </div>
+  <div class="obs"><b>一句观察：</b>图像视频模型扎堆更新，Agent 走进工程与办公。</div>
+  <details class="coverage"><summary>排序与覆盖说明（点开查看检索方式与边界）</summary><div><b>排序：</b>按总互动（点赞 + 转发 + 回复 + 引用）｜<b>覆盖说明：</b>主路 list:1695376776867062037 -is:retweet 翻完 18 页共 401 条（含回复 267 条，32 个 List 内账号）；另取 List 内纯转发 66 条仅用于外溢统计。补路：近 6 小时新帖 64 条及带硬核外链的帖子。一手溯源：引用帖追到原帖，原帖早于窗口的不计入（如 Theta、Claude×QuickBooks、Anthropic 密码学政策、OpenRouter 年度报告）。外溢：≥2 个 List 内账号引用/转发的 List 外原帖 10 个，窗口内且 AI 强相关的 3 条入选（#2、#5、#9）。XHunt 未接入，已降级。今日仅找到 21 条达标高价值内容。回复区仅抽样查看 #1、#5、#7、#10；部分外链未逐项核验。</div></details>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="list">热帖清单</button>
+  <button class="tab" data-tab="events">24h 事件与机会地图</button>
+</nav>
+<main id="panel-list" class="panel active">
+<article class="card" id="post-1">
+  <div class="card-head">
+    <span class="num">#1</span>
+    <a class="author" href="https://x.com/OpenAI/status/2130769873542205743" target="_blank" rel="noopener">@OpenAI</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 05:01（UTC+8）</span><span class="tag">List 内</span></div>
+  <p class="summary"><b>一句话摘要：</b>OpenAI 发布技术报告，首次系统披露 ChatGPT 与 Codex 单次问答的用电、用水与碳排放。</p>
+  <p class="point"><b>信息点：</b>官方页面数据（2026 年 7 月请求）：用电中位数 0.33 瓦时、平均 2.9 瓦时、90 分位 2.7 瓦时；数据中心用水中位数 0.002 毫升、平均 0.97 毫升。报告链接已一跳核验：openai.com/index/how-much-water-and-electricity-does-ai-use/。</p>
+  <div class="stats">
+    <span>点赞 <b>12,707</b></span><span>转发 <b>1,188</b></span><span>回复 <b>712</b></span><span>引用 <b>478</b></span><span>浏览 <b>1,002,843</b></span>
+  </div>
+  <a class="link" href="https://x.com/OpenAI/status/2130769873542205743" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-2">
+  <div class="card-head">
+    <span class="num">#2</span>
+    <a class="author" href="https://x.com/JeanRemiKing/status/2130621090518974743" target="_blank" rel="noopener">@JeanRemiKing</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 19:10（UTC+8）</span><span class="tag tag-break">破圈上升·List外溢</span></div>
+  <p class="summary"><b>一句话摘要：</b>Meta 研究员发布通用大脑基础模型，用超 10 万小时脑活动数据训练，称在 NeuralBench 各设备上排名第一。</p>
+  <p class="point"><b>信息点：</b>覆盖 EEG、MEG、颅内脑电、fMRI、fNIRS 五种脑信号；帖内附 Demo、论文、代码与权重（代码 github.com/facebookresearch/universal-brain，权重 huggingface.co/facebook/universal-brain-base）。List 内 @MaxForAI 引用、@ylecun 转发。</p>
+  <div class="stats">
+    <span>点赞 <b>7,598</b></span><span>转发 <b>1,248</b></span><span>回复 <b>234</b></span><span>引用 <b>303</b></span><span>浏览 <b>515,975</b></span>
+  </div>
+  <a class="link" href="https://x.com/JeanRemiKing/status/2130621090518974743" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-3">
+  <div class="card-head">
+    <span class="num">#3</span>
+    <a class="author" href="https://x.com/OpenAI/status/2130698932653363576" target="_blank" rel="noopener">@OpenAI</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 00:19（UTC+8）</span><span class="tag">List 内</span><span class="tag">线程</span></div>
+  <p class="summary"><b>一句话摘要：</b>OpenAI 与 Mazda 合作：Astra in Codex 自主设计、网格划分并仿真汽车部件，用于降阻与碰撞吸能。</p>
+  <p class="point"><b>信息点：</b>同作者线程 5 帖合并。官方页面：约 24 小时内测试数十个前部面板方案，找到比量产面板局部压力亏损低 12.8% 的设计；智能体团队的替代尾翼方案在更长仿真中比基准 CX-5 阻力低 9.3%；Astra 构建的代理模型 4 小时内探索 1200+ 次设计试验。</p>
+  <div class="stats">
+    <span>点赞 <b>5,147</b></span><span>转发 <b>476</b></span><span>回复 <b>376</b></span><span>引用 <b>270</b></span><span>浏览 <b>624,252</b></span>
+  </div>
+  <a class="link" href="https://x.com/OpenAI/status/2130698932653363576" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-4">
+  <div class="card-head">
+    <span class="num">#4</span>
+    <a class="author" href="https://x.com/OfficialLoganK/status/2130793015321215148" target="_blank" rel="noopener">@OfficialLoganK</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 06:33（UTC+8）</span><span class="tag">一手溯源·List 外</span></div>
+  <p class="summary"><b>一句话摘要：</b>Google AI Ultra 订阅可在 Hermes、Amp、Omp、Pi、fx、OpenCode、OpenClaw 7 款第三方编程工具中使用，30 天试点。</p>
+  <p class="point"><b>信息点：</b>官方称第三方工具使用的是一份较小的单独月度额度；性价比最高的仍是 Antigravity。由 List 内 @dotey、@xiaohu 引用带入；dotey 整理补充：仅限个人 Ultra、需 18 岁以上验证、中国大陆和香港不在支持地区（整理内容，未逐项核验）。</p>
+  <div class="stats">
+    <span>点赞 <b>4,693</b></span><span>转发 <b>283</b></span><span>回复 <b>512</b></span><span>引用 <b>241</b></span><span>浏览 <b>248,774</b></span>
+  </div>
+  <a class="link" href="https://x.com/OfficialLoganK/status/2130793015321215148" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-5">
+  <div class="card-head">
+    <span class="num">#5</span>
+    <a class="author" href="https://x.com/ideogram_ai/status/2130708995627507861" target="_blank" rel="noopener">@ideogram_ai</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 00:59（UTC+8）</span><span class="tag tag-break">破圈上升·List外溢</span></div>
+  <p class="summary"><b>一句话摘要：</b>Ideogram 开源图像模型 Ideogram 4.6 Dev：9B 扩散模型，主打精确编辑，开放完整权重。</p>
+  <p class="point"><b>信息点：</b>官方：支持自然语言与 JSON 指令，宽松许可，不过度过滤。List 内 @berryxia 引用、@huggingface 转发。berryxia 整理补充：代码 github.com/ideogram-oss/ideogram4.6（Apache-2.0），年营收 100 万美元以下免费商用，fp8/nf4 可装进单张 24GB GPU（整理内容，未核验）。</p>
+  <div class="stats">
+    <span>点赞 <b>3,140</b></span><span>转发 <b>374</b></span><span>回复 <b>192</b></span><span>引用 <b>165</b></span><span>浏览 <b>168,310</b></span>
+  </div>
+  <a class="link" href="https://x.com/ideogram_ai/status/2130708995627507861" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-6">
+  <div class="card-head">
+    <span class="num">#6</span>
+    <a class="author" href="https://x.com/GoogleWorkspace/status/2130672680235942376" target="_blank" rel="noopener">@GoogleWorkspace</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 22:35（UTC+8）</span><span class="tag">一手溯源·List 外</span></div>
+  <p class="summary"><b>一句话摘要：</b>Gemini agent 进入 Google Workspace，可在 Gmail、Docs、Chat、Calendar 中处理多步骤工作。</p>
+  <p class="point"><b>信息点：</b>官方原文只说明进入上述四款应用。List 内 @dotey 的整理补充：Sheets、Slides 也在列，对外发送前需用户批准，团队 mini 有独立邮箱，Workspace 商业版不另收费但有额度（整理内容，未逐项核验）。</p>
+  <div class="stats">
+    <span>点赞 <b>2,417</b></span><span>转发 <b>232</b></span><span>回复 <b>96</b></span><span>引用 <b>170</b></span><span>浏览 <b>497,174</b></span>
+  </div>
+  <a class="link" href="https://x.com/GoogleWorkspace/status/2130672680235942376" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-7">
+  <div class="card-head">
+    <span class="num">#7</span>
+    <a class="author" href="https://x.com/midjourney/status/2130759354194518145" target="_blank" rel="noopener">@midjourney</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 04:19（UTC+8）</span><span class="tag">一手溯源·List 外</span></div>
+  <p class="summary"><b>一句话摘要：</b>Midjourney 发布 V9 图像模型：输入时实时预览、4K 超分、新编辑模型、文字排版升级与思考模式。</p>
+  <p class="point"><b>信息点：</b>官方列出五项：live-image previews、4K upscaler、new edit model、typography、thinking mode（面向更长更复杂的提示词）。由 List 内 @berryxia 引用带入；berryxia 称仍无公开 API、不开放权重（整理内容，未核验）。</p>
+  <div class="stats">
+    <span>点赞 <b>2,164</b></span><span>转发 <b>175</b></span><span>回复 <b>130</b></span><span>引用 <b>160</b></span><span>浏览 <b>168,019</b></span>
+  </div>
+  <a class="link" href="https://x.com/midjourney/status/2130759354194518145" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-8">
+  <div class="card-head">
+    <span class="num">#8</span>
+    <a class="author" href="https://x.com/_LuoFuli/status/2130664768520528242" target="_blank" rel="noopener">@_LuoFuli</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 22:04（UTC+8）</span><span class="tag">一手溯源·List 外</span></div>
+  <p class="summary"><b>一句话摘要：</b>罗福莉发布 MiMiMo 研究：把循环语言模型扩展到 700B 的 HySparse2 架构，复用专家权重增加计算深度。</p>
+  <p class="point"><b>信息点：</b>作者给出的结果：参数仅 +0.74% 即可达到深度扩展（+38% 参数）的效果；DeepSWE 通过率 23.0%→44.0%，每次 rollout 少用 11%–36% token。论文 arxiv.org/pdf/2612.13385。由 List 内 @MaxForAI 引用带入。</p>
+  <div class="stats">
+    <span>点赞 <b>2,012</b></span><span>转发 <b>184</b></span><span>回复 <b>167</b></span><span>引用 <b>103</b></span><span>浏览 <b>205,557</b></span>
+  </div>
+  <a class="link" href="https://x.com/_LuoFuli/status/2130664768520528242" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-9">
+  <div class="card-head">
+    <span class="num">#9</span>
+    <a class="author" href="https://x.com/bfl_ai/status/2130707248989307321" target="_blank" rel="noopener">@bfl_ai</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 00:52（UTC+8）</span><span class="tag tag-break">破圈上升·List外溢</span></div>
+  <p class="summary"><b>一句话摘要：</b>Black Forest Labs 发布 FLUX 3.1 Video，主打高一致性的多参考图生视频，Quality 与 Fast 版包揽 DesignArena 前二。</p>
+  <p class="point"><b>信息点：</b>官方：训练目标是保留人物与产品细节；可授权权重并按自有数据定制；未来两周 5 折。List 内 @berryxia 引用、@HBCoop_ 引用。OpenRouter 官方帖（UTC+8 12-10 02:07）称已上线 OpenRouter，单次最多混合 8 个图像/视频/音频参考。</p>
+  <div class="stats">
+    <span>点赞 <b>1,589</b></span><span>转发 <b>228</b></span><span>回复 <b>298</b></span><span>引用 <b>280</b></span><span>浏览 <b>360,576</b></span>
+  </div>
+  <a class="link" href="https://x.com/bfl_ai/status/2130707248989307321" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-10">
+  <div class="card-head">
+    <span class="num">#10</span>
+    <a class="author" href="https://x.com/AnthropicAI/status/2130790798488994004" target="_blank" rel="noopener">@AnthropicAI</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 06:24（UTC+8）</span><span class="tag">List 内</span></div>
+  <p class="summary"><b>一句话摘要：</b>Anthropic 对齐科学博客提出多条证据，认为预训练数据会促成模型失对齐，建议过滤高风险预训练数据。</p>
+  <p class="point"><b>信息点：</b>博客：alignment.anthropic.com/2026/pretraining-misalignment/。回复区讨论集中在如何定义「高风险数据」而不误删有价值的边缘案例；未核验全部回复。</p>
+  <div class="stats">
+    <span>点赞 <b>1,445</b></span><span>转发 <b>128</b></span><span>回复 <b>218</b></span><span>引用 <b>75</b></span><span>浏览 <b>120,988</b></span>
+  </div>
+  <a class="link" href="https://x.com/AnthropicAI/status/2130790798488994004" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-11">
+  <div class="card-head">
+    <span class="num">#11</span>
+    <a class="author" href="https://x.com/nanbeige/status/2130603795818389678" target="_blank" rel="noopener">@nanbeige</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 18:01（UTC+8）</span><span class="tag">一手溯源·List 外</span></div>
+  <p class="summary"><b>一句话摘要：</b>南北阁发布 Nanbeige4.3-3B：基于循环 Transformer，官方称在 20B 以下开放权重模型中智能指数排名第一。</p>
+  <p class="point"><b>信息点：</b>基于 Nanbeige4.2-3B 的 Looped Transformer，叠加来自 Nanbeige4.3-33B 的在线策略蒸馏（On-Policy Distillation）与强化学习；Artificial Analysis 智能指数 15 分。权重 huggingface.co/Nanbeige/Nanbeige4.3-3B。由 List 内 @MaxForAI 引用带入。</p>
+  <div class="stats">
+    <span>点赞 <b>1,543</b></span><span>转发 <b>175</b></span><span>回复 <b>80</b></span><span>引用 <b>61</b></span><span>浏览 <b>106,578</b></span>
+  </div>
+  <a class="link" href="https://x.com/nanbeige/status/2130603795818389678" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-12">
+  <div class="card-head">
+    <span class="num">#12</span>
+    <a class="author" href="https://x.com/GoogleDeepMind/status/2130701692882534741" target="_blank" rel="noopener">@GoogleDeepMind</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 00:30（UTC+8）</span><span class="tag">List 内</span></div>
+  <p class="summary"><b>一句话摘要：</b>Nano Banana 3 在 Gemini API 与 Flow 中支持 SVG 输出，返回可分层的矢量文件而非平面图。</p>
+  <p class="point"><b>信息点：</b>可原地改写文字、让标签沿曲面弯曲、物体移动时同步更新光影。Nano Banana 3 的首发帖在本窗口之前（UTC+8 12-09 01:02），本条是窗口内的新功能更新。</p>
+  <div class="stats">
+    <span>点赞 <b>1,037</b></span><span>转发 <b>82</b></span><span>回复 <b>115</b></span><span>引用 <b>36</b></span><span>浏览 <b>64,027</b></span>
+  </div>
+  <a class="link" href="https://x.com/GoogleDeepMind/status/2130701692882534741" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-13">
+  <div class="card-head">
+    <span class="num">#13</span>
+    <a class="author" href="https://x.com/MonidHQ/status/2130748731532407075" target="_blank" rel="noopener">@MonidHQ</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 03:37（UTC+8）</span><span class="tag">一手溯源·List 外</span></div>
+  <p class="summary"><b>一句话摘要：</b>Monid 推出免费 TikTok API，让 Agent 免费读取 TikTok：搜索视频、列出账号最新视频、读取评论与字幕。</p>
+  <p class="point"><b>信息点：</b>官方：开源、无订阅。入口 monid.ai/lp/free-tiktok-api。由 List 内 @berryxia 引用带入（仅 1 个 List 账号引用，不满足外溢门槛）。</p>
+  <div class="stats">
+    <span>点赞 <b>740</b></span><span>转发 <b>46</b></span><span>回复 <b>54</b></span><span>引用 <b>65</b></span><span>浏览 <b>107,611</b></span>
+  </div>
+  <a class="link" href="https://x.com/MonidHQ/status/2130748731532407075" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-14">
+  <div class="card-head">
+    <span class="num">#14</span>
+    <a class="author" href="https://x.com/Gemini_Notebook/status/2130751750181454076" target="_blank" rel="noopener">@Gemini_Notebook</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 03:49（UTC+8）</span><span class="tag">List 内</span></div>
+  <p class="summary"><b>一句话摘要：</b>Gemini Notebook（原 NotebookLM）的 Comics 漫画生成已向 Pro 与 Ultra 用户在移动端和网页端全量开放。</p>
+  <p class="point"><b>信息点：</b>首次发布帖在窗口之前（UTC+8 12-09 01:22）；本条是窗口内的全量推送进展。Comics 由 Nano Banana 3 驱动，可把笔记转成可修改的多格漫画。</p>
+  <div class="stats">
+    <span>点赞 <b>716</b></span><span>转发 <b>56</b></span><span>回复 <b>35</b></span><span>引用 <b>9</b></span><span>浏览 <b>30,566</b></span>
+  </div>
+  <a class="link" href="https://x.com/Gemini_Notebook/status/2130751750181454076" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-15">
+  <div class="card-head">
+    <span class="num">#15</span>
+    <a class="author" href="https://x.com/NVIDIAAI/status/2130766041290866764" target="_blank" rel="noopener">@NVIDIAAI</a>
+    <span class="tier t-official">[官方/作者一手]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-10 04:46（UTC+8）</span><span class="tag">List 内</span></div>
+  <p class="summary"><b>一句话摘要：</b>NVIDIA 与 Anthropic 合作：云端托管的 Claude agents 可在企业自有网络内运行，凭证与会话日志留在自己手里。</p>
+  <p class="point"><b>信息点：</b>NVIDIA OpenShell 用于把 Agent 限制在所需权限范围内。帖内未给出定价或上线日期，外链未核验。</p>
+  <div class="stats">
+    <span>点赞 <b>149</b></span><span>转发 <b>21</b></span><span>回复 <b>20</b></span><span>引用 <b>5</b></span><span>浏览 <b>13,921</b></span>
+  </div>
+  <a class="link" href="https://x.com/NVIDIAAI/status/2130766041290866764" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-16">
+  <div class="card-head">
+    <span class="num">#16</span>
+    <a class="author" href="https://x.com/_akhaliq/status/2130569264251961653" target="_blank" rel="noopener">@_akhaliq</a>
+    <span class="tier t-second">[二手整理]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 15:44（UTC+8）</span><span class="tag">List 内</span><span class="tag">论文速递</span></div>
+  <p class="summary"><b>一句话摘要：</b>论文速递：WorldRender，面向代理条件世界建模的多模态、多保真度数据集。</p>
+  <p class="point"><b>信息点：</b>论文页 huggingface.co/papers/2612.11702。帖文仅有标题与链接，论文内容未核验。</p>
+  <div class="stats">
+    <span>点赞 <b>145</b></span><span>转发 <b>20</b></span><span>回复 <b>12</b></span><span>引用 <b>3</b></span><span>浏览 <b>14,820</b></span>
+  </div>
+  <a class="link" href="https://x.com/_akhaliq/status/2130569264251961653" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-17">
+  <div class="card-head">
+    <span class="num">#17</span>
+    <a class="author" href="https://x.com/_akhaliq/status/2130558598149472607" target="_blank" rel="noopener">@_akhaliq</a>
+    <span class="tier t-second">[二手整理]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 15:02（UTC+8）</span><span class="tag">List 内</span><span class="tag">论文速递</span></div>
+  <p class="summary"><b>一句话摘要：</b>论文速递：WearAct，流式、高质量、可交互的视频虚拟试穿。</p>
+  <p class="point"><b>信息点：</b>论文页 huggingface.co/papers/2612.13700。帖文仅有标题与链接，论文内容未核验。</p>
+  <div class="stats">
+    <span>点赞 <b>118</b></span><span>转发 <b>14</b></span><span>回复 <b>6</b></span><span>引用 <b>2</b></span><span>浏览 <b>14,693</b></span>
+  </div>
+  <a class="link" href="https://x.com/_akhaliq/status/2130558598149472607" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-18">
+  <div class="card-head">
+    <span class="num">#18</span>
+    <a class="author" href="https://x.com/_akhaliq/status/2130568982336061723" target="_blank" rel="noopener">@_akhaliq</a>
+    <span class="tier t-second">[二手整理]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 15:43（UTC+8）</span><span class="tag">List 内</span><span class="tag">论文速递</span></div>
+  <p class="summary"><b>一句话摘要：</b>论文速递：AmphionLive，开源的全双工语音交互 Agent（全双工指能同时听和说）。</p>
+  <p class="point"><b>信息点：</b>论文页 huggingface.co/papers/2612.13684。帖文仅有标题与链接，论文内容未核验。</p>
+  <div class="stats">
+    <span>点赞 <b>100</b></span><span>转发 <b>15</b></span><span>回复 <b>18</b></span><span>引用 <b>7</b></span><span>浏览 <b>14,365</b></span>
+  </div>
+  <a class="link" href="https://x.com/_akhaliq/status/2130568982336061723" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-19">
+  <div class="card-head">
+    <span class="num">#19</span>
+    <a class="author" href="https://x.com/_akhaliq/status/2130562144529949182" target="_blank" rel="noopener">@_akhaliq</a>
+    <span class="tier t-second">[二手整理]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 15:16（UTC+8）</span><span class="tag">List 内</span><span class="tag">论文速递</span></div>
+  <p class="summary"><b>一句话摘要：</b>论文速递：DreamLite2，用混合扩散 Transformer 做高效的端侧图像生成与编辑。</p>
+  <p class="point"><b>信息点：</b>论文页 huggingface.co/papers/2612.12225。帖文仅有标题与链接，论文内容未核验。</p>
+  <div class="stats">
+    <span>点赞 <b>93</b></span><span>转发 <b>10</b></span><span>回复 <b>8</b></span><span>引用 <b>3</b></span><span>浏览 <b>13,525</b></span>
+  </div>
+  <a class="link" href="https://x.com/_akhaliq/status/2130562144529949182" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-20">
+  <div class="card-head">
+    <span class="num">#20</span>
+    <a class="author" href="https://x.com/karminski3/status/2130560146921382267" target="_blank" rel="noopener">@karminski3</a>
+    <span class="tier t-indep">[独立实测/反驳]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 15:08（UTC+8）</span><span class="tag">List 内</span><span class="tag tag-relax">放宽：高干货一手实测，浏览低于 1 万</span></div>
+  <p class="summary"><b>一句话摘要：</b>MiniMax-M4 独立实测：后端 Agentic Coding 测试达 11507 QPS，作者称拿下国产模型 SOTA。</p>
+  <p class="point"><b>信息点：</b>用 OpenStreetMap 数据生成含 299 万间店铺的城市并同屏渲染。作者指出短板：思考强度开到 max 会出现过长思考，128K 上下文跑不完 one-shot 任务。同作者另一帖称 decode 速度约 100–120 token/s。</p>
+  <div class="stats">
+    <span>点赞 <b>86</b></span><span>转发 <b>4</b></span><span>回复 <b>12</b></span><span>引用 <b>0</b></span><span>浏览 <b>7,600</b></span>
+  </div>
+  <a class="link" href="https://x.com/karminski3/status/2130560146921382267" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+<article class="card" id="post-21">
+  <div class="card-head">
+    <span class="num">#21</span>
+    <a class="author" href="https://x.com/karminski3/status/2130470219948925080" target="_blank" rel="noopener">@karminski3</a>
+    <span class="tier t-indep">[独立实测/反驳]</span>
+  </div>
+  <div class="meta"><span>发帖时间：12-09 09:10（UTC+8）</span><span class="tag">List 内</span><span class="tag tag-relax">放宽：高干货独立实测，浏览低于 1 万</span></div>
+  <p class="summary"><b>一句话摘要：</b>Amazon Ergo 独立实测：1.1T 总参数、55B 激活的开放权重 MoE，作者称日常仓库级改代码表现强但超长程任务明显掉队。</p>
+  <p class="point"><b>信息点：</b>原生 1M 上下文、128K 最大输出；64 层 MoE。作者实测：DeepSWE、AutomationBench 上略超 Claude Opus 5.5，FrontierSWE v2、ProgramBench 约为 Opus 5.5 的三成；作者提到定价 2.3 美元/百万 token；纯文本模型。</p>
+  <div class="stats">
+    <span>点赞 <b>33</b></span><span>转发 <b>3</b></span><span>回复 <b>15</b></span><span>引用 <b>0</b></span><span>浏览 <b>6,287</b></span>
+  </div>
+  <a class="link" href="https://x.com/karminski3/status/2130470219948925080" target="_blank" rel="noopener">打开原帖 →</a>
+</article>
+</main>
+<main id="panel-events" class="panel">
+  <p class="sub" style="margin:4px 2px 8px">【过去 24 小时 AI 圈在发生什么】点击 <span class="ref" style="cursor:default">#N</span> 可跳回热帖清单对应卡片并高亮。</p>
+  
+<section class="ev" id="sec-A">
+  <h3><span class="letter">A</span>模型与推理</h3>
+  <p><b>发生了什么：</b>小模型与架构效率是今天的主线。罗福莉发布 MiMiMo，把循环语言模型扩展到 700B <a class="ref" href="#post-8" data-n="8">#8</a>；南北阁发布 Nanbeige4.3-3B，官方称在 20B 以下开放权重模型中智能指数第一 <a class="ref" href="#post-11" data-n="11">#11</a>。Anthropic 对齐科学博客把焦点前移到预训练数据 <a class="ref" href="#post-10" data-n="10">#10</a>。</p>
+  <p><b>性能与成本方向：</b><a class="ref" href="#post-8" data-n="8">#8</a> 为作者宣称——参数仅 +0.74% 即达到深度扩展（+38% 参数）的效果，DeepSWE 通过率 23.0%→44.0%；<a class="ref" href="#post-11" data-n="11">#11</a> 为官方宣称的 15 分。社区独立实测方面：MiniMax-M4 后端 Agentic Coding 测试 11507 QPS，但 max 思考强度下会出现过长思考 <a class="ref" href="#post-20" data-n="20">#20</a>；Amazon Ergo 在日常仓库级改代码上强、超长程工程任务只有 Opus 5.5 的三成左右 <a class="ref" href="#post-21" data-n="21">#21</a>。</p>
+  <p><b>对开发者与创作者：</b>小参数、循环结构的开放权重模型正在逼近更大模型，本地部署与低成本 Agent 的可选项变多；但要看具体任务类型，超长程任务仍有明显差距 <a class="ref" href="#post-21" data-n="21">#21</a>。</p>
+</section>
+<section class="ev" id="sec-B">
+  <h3><span class="letter">B</span>Agent 与工作流</h3>
+  <p><b>可复现流程：</b>OpenAI 与 Mazda 的案例展示了 Agent 自主完成设计、网格划分、仿真与优化的闭环，并用代理模型（用历史仿真训练的近似模型）在 4 小时内筛选 1200+ 个方案 <a class="ref" href="#post-3" data-n="3">#3</a>。Google 把 Gemini agent 放进 Gmail、Docs、Chat、Calendar <a class="ref" href="#post-6" data-n="6">#6</a>。NVIDIA OpenShell 让云端托管的 Claude agents 在企业自有网络内运行 <a class="ref" href="#post-15" data-n="15">#15</a>。</p>
+  <p><b>适用场景与门槛：</b><a class="ref" href="#post-6" data-n="6">#6</a> 的 List 内整理称 Workspace 商业版不另收费但有额度，对外发送前需用户批准；<a class="ref" href="#post-15" data-n="15">#15</a> 面向需要凭证与会话日志留在内网的企业。Agent 读取外部平台数据方面，Monid 提供免费 TikTok API <a class="ref" href="#post-13" data-n="13">#13</a>。</p>
+  <p><b>关键步骤与坑点：</b><a class="ref" href="#post-3" data-n="3">#3</a> 的线程提醒，局部改进可能把阻力转移到车尾，需要考虑部件之间的相互影响。<a class="ref" href="#post-6" data-n="6">#6</a>、<a class="ref" href="#post-15" data-n="15">#15</a> 的权限与额度细节未逐项核验。</p>
+</section>
+<section class="ev" id="sec-C">
+  <h3><span class="letter">C</span>工具与产品更新</h3>
+  <p><b>Google：</b>Google AI Ultra 订阅可在 7 款第三方编程工具中使用，30 天试点，第三方工具用一份单独的月度额度 <a class="ref" href="#post-4" data-n="4">#4</a>；Nano Banana 3 新增 SVG 分层矢量输出 <a class="ref" href="#post-12" data-n="12">#12</a>；Gemini Notebook Comics 向 Pro 与 Ultra 全量开放 <a class="ref" href="#post-14" data-n="14">#14</a>。</p>
+  <p><b>图像与视频模型：</b>Midjourney V9 加入实时预览、4K 超分、新编辑模型和思考模式 <a class="ref" href="#post-7" data-n="7">#7</a>；FLUX 3.1 Video 主打多参考一致性，官方称 Quality 与 Fast 版在 DesignArena 两类参考生视频榜单包揽前二 <a class="ref" href="#post-9" data-n="9">#9</a>。</p>
+  <p><b>替代方案与差异：</b>同为图像模型，Ideogram 走开放权重路线 <a class="ref" href="#post-5" data-n="5">#5</a>，Midjourney 据 List 内整理仍无公开 API、不开放权重 <a class="ref" href="#post-7" data-n="7">#7</a>（未核验）。Google Ultra 的适用范围（仅个人 Ultra、地区限制）来自 List 内整理，未逐项核验 <a class="ref" href="#post-4" data-n="4">#4</a>。</p>
+</section>
+<section class="ev" id="sec-D">
+  <h3><span class="letter">D</span>开源与论文</h3>
+  <p><b>开源项目：</b>Ideogram 4.6 Dev 开放 9B 模型完整权重 <a class="ref" href="#post-5" data-n="5">#5</a>；Meta 研究员发布的通用大脑基础模型附带代码与权重 <a class="ref" href="#post-2" data-n="2">#2</a>；Monid 免费 TikTok API 宣称开源 <a class="ref" href="#post-13" data-n="13">#13</a>。</p>
+  <p><b>论文：</b>MiMiMo 循环语言模型论文 <a class="ref" href="#post-8" data-n="8">#8</a>；Anthropic 预训练数据与失对齐研究 <a class="ref" href="#post-10" data-n="10">#10</a>。论文速递账号 @_akhaliq 今日发布 4 篇：WorldRender 世界建模数据集 <a class="ref" href="#post-16" data-n="16">#16</a>、WearAct 视频虚拟试穿 <a class="ref" href="#post-17" data-n="17">#17</a>、AmphionLive 全双工语音 Agent <a class="ref" href="#post-18" data-n="18">#18</a>、DreamLite2 端侧图像生成与编辑 <a class="ref" href="#post-19" data-n="19">#19</a>，均为标题级信息，论文内容未核验。</p>
+</section>
+<section class="ev" id="sec-E">
+  <h3><span class="letter">E</span>新叙事追踪</h3>
+  <div class="narr">
+    <h4>叙事一：图像与视频生成进入「可控编辑 + 参考一致性」阶段</h4>
+    <p>过去 24 小时：Ideogram 4.6 Dev 开放权重 <a class="ref" href="#post-5" data-n="5">#5</a>、Midjourney V9 <a class="ref" href="#post-7" data-n="7">#7</a>、FLUX 3.1 Video <a class="ref" href="#post-9" data-n="9">#9</a>、Nano Banana 3 SVG 输出 <a class="ref" href="#post-12" data-n="12">#12</a>。</p>
+    <p>数据与版本：FLUX 官方称两个版本在 DesignArena 参考生视频榜单前二 <a class="ref" href="#post-9" data-n="9">#9</a>；Ideogram 为 9B <a class="ref" href="#post-5" data-n="5">#5</a>。</p>
+    <p>争议与限制：开放与封闭路线分化（Ideogram 开放权重 vs Midjourney 据整理无 API）<a class="ref" href="#post-5" data-n="5">#5</a> <a class="ref" href="#post-7" data-n="7">#7</a>。下一步盯：第三方对 V9 思考模式的实测、Ideogram 本地版与托管版的效果差异。</p>
+  </div>
+  <div class="narr">
+    <h4>叙事二：订阅额度打通第三方编程工具</h4>
+    <p>Google AI Ultra 订阅进入 7 款第三方编程工具，30 天试点 <a class="ref" href="#post-4" data-n="4">#4</a>。</p>
+    <p>限制：官方称第三方额度是一份较小的单独月度桶；List 内整理提到仅限个人 Ultra、有年龄与地区限制（未核验）。下一步盯：试点到 2027 年 1 月 9 日结束后是否延续。</p>
+  </div>
+  <div class="narr">
+    <h4>叙事三：Agent 进入物理工程与企业内网</h4>
+    <p>Astra 在 Mazda 汽车设计中完成设计—仿真—优化闭环 <a class="ref" href="#post-3" data-n="3">#3</a>；Gemini agent 进入 Workspace <a class="ref" href="#post-6" data-n="6">#6</a>；Claude agents 可在企业内网运行 <a class="ref" href="#post-15" data-n="15">#15</a>。</p>
+    <p>下一步盯：这些案例的可复现程度，以及企业部署时的权限控制方案。</p>
+  </div>
+  <div class="narr">
+    <h4>叙事四：AI 的能耗透明度</h4>
+    <p>OpenAI 发布单次问答的用电、用水与碳排放技术报告，是今日互动最高的帖子 <a class="ref" href="#post-1" data-n="1">#1</a>。下一步盯：其他厂商是否跟进披露同类数据。</p>
+  </div>
+</section>
+<section class="ev" id="sec-F">
+  <h3><span class="letter">F</span>给我的行动清单</h3>
+  <ul class="todo">
+    <li>立刻点开：OpenAI 能耗与用水报告，看中位数与平均值差距背后的原因 <a class="ref" href="#post-1" data-n="1">#1</a></li>
+    <li>立刻点开：Ideogram 4.6 Dev 权重页，评估本地单卡部署做图像编辑的可行性 <a class="ref" href="#post-5" data-n="5">#5</a></li>
+    <li>加入观察：罗福莉的 MiMiMo 循环架构，留意后续 MiMo-V3 开源 <a class="ref" href="#post-8" data-n="8">#8</a></li>
+    <li>加入观察：Nanbeige4.3-3B，适合关注小模型本地 Agent 的场景 <a class="ref" href="#post-11" data-n="11">#11</a></li>
+    <li>设提醒：Google AI Ultra 第三方工具试点 2027 年 1 月 9 日结束 <a class="ref" href="#post-4" data-n="4">#4</a></li>
+    <li>值得复刻：用 Agent 做「设计—仿真—优化」闭环的思路，可迁移到内容生产的批量试验 <a class="ref" href="#post-3" data-n="3">#3</a></li>
+    <li>值得复刻：FLUX 3.1 Video 的多参考输入，适合电商产品视频与广告分镜 <a class="ref" href="#post-9" data-n="9">#9</a></li>
+    <li>内容选题：图像模型开放与封闭路线的对比 <a class="ref" href="#post-5" data-n="5">#5</a> <a class="ref" href="#post-7" data-n="7">#7</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <div>互动数据为本次检索时的快照（UTC 2026-12-10 00:25–00:28 读取），之后可能变化。所有链接均来自本次 X 检索结果。</div>
+  <div class="hist">历史各期：<a href="d/2026-12-10/index.html">2026-12-10</a></div>
+</footer>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+const panels={list:document.getElementById('panel-list'),events:document.getElementById('panel-events')};
+function show(name){tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===name));Object.entries(panels).forEach(([k,p])=>p.classList.toggle('active',k===name));}
+tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.tab);history.replaceState(null,'',t.dataset.tab==='events'?'#events':'#list');}));
+document.querySelectorAll('a.ref').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  show('list');
+  const el=document.getElementById('post-'+a.dataset.n);
+  if(!el)return;
+  document.querySelectorAll('.card.highlight').forEach(c=>c.classList.remove('highlight'));
+  const top=el.getBoundingClientRect().top+window.scrollY-70;
+  window.scrollTo({top,behavior:'smooth'});
+  void el.offsetWidth; el.classList.add('highlight');
+  setTimeout(()=>el.classList.remove('highlight'),4000);
+  history.replaceState(null,'','#post-'+a.dataset.n);
+}));
+if(location.hash==='#events')show('events');
+else if(location.hash.startsWith('#post-')){show('list');const el=document.querySelector(location.hash);if(el){setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('highlight');},100);}}
+</script>
+</body>
+</html>
